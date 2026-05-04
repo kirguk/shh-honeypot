@@ -1,6 +1,5 @@
 from sqlmodel import Field, Session, SQLModel, create_engine
 from datetime import datetime
-import psycopg2
 
 
 class AttackLog(SQLModel, table = True):
@@ -8,6 +7,8 @@ class AttackLog(SQLModel, table = True):
     ip : str
     username :  str
     password : str
+    country : str | None = Field(default=None)
+    city : str | None = Field(default = None)
     timestamp : datetime = Field(default_factory=datetime.utcnow)
 
 
