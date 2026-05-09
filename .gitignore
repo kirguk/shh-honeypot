@@ -5,4 +5,5 @@ env/
 venv/
 .env/
 host_key.pem
-
+venv
+.venv

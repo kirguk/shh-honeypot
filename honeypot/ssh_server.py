@@ -6,7 +6,7 @@ import time
 from database import Session, engine, AttackLog
 from geo.lookup import get_geo
 import os
-
+import threading
 KEY_FILE = "host_key.pem"
 
 
@@ -42,18 +42,25 @@ sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR,1)
 sock.bind(('0.0.0.0', 2222))
 sock.listen(1000)
 
-while True:
+
+def handle_client(client, addr):
     try:
-        client, addr = sock.accept()
         server = MySSHServer(addr)
         transport = paramiko.Transport(client)
         transport.add_server_key(host_key)
         transport.start_server(server = server)
         time.sleep(3)
+        transport.close()
     except Exception as e:
         if "Error reading SSH protocol banner" not in str(e):
             print(f"Error: {e}")
-        continue
 
-
+while True:
+    try:
+        client, addr = sock.accept()
+        t = threading.Thread(target=handle_client, args=(client, addr))
+        t.daemon = True
+        t.start()
+    except Exception as e:
+        print(f"Accept error: {e}")
 

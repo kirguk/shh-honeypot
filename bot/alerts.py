@@ -11,7 +11,12 @@ MY_TOKEN = os.getenv("TELEGRAM_TOKEN")
 
 async def start(update,context):
     user = update.message.from_user.first_name
-    text = f"Hello {user} every command: \n /attacks - shows count of all attacks \n /passwords - shows all passwords that was used \n /last - shows last attack \n"
+    text = (
+    f"Hello {user} every command: \n"
+    f"/attacks - shows count of all attacks \n"
+    f"/passwords - shows all passwords that was used \n"
+    f"/last - shows last attack \n"
+    )
     await update.message.reply_text(text)
 
 async def attacks(update, context):
@@ -45,5 +50,7 @@ app.add_handler(CommandHandler("start",start))
 app.add_handler(CommandHandler("attacks",attacks))
 app.add_handler(CommandHandler("passwords",passwords))
 app.add_handler(CommandHandler("last",last))
-app.run_polling()
+if __name__ == "__main__":
+    print("Bot is running")
+    app.run_polling()
 
